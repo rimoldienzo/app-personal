@@ -117,6 +117,36 @@ button.danger { background: var(--red); }
 
 .back-link { color: var(--accent); text-decoration: none; font-size: .9rem; }
 
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-day {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s;
+  min-height: 64px;
+}
+
+.cal-day:hover { border-color: var(--accent); }
+.cal-day.cal-rest { opacity: .4; cursor: default; }
+.cal-day.cal-today { border-color: var(--accent); border-width: 2px; }
+
+.cal-day-num { font-size: .85rem; font-weight: 600; }
+.cal-day-label { font-size: .7rem; color: var(--muted); margin: 2px 0; }
+.cal-day-status { font-size: 1rem; }
+
+@media (max-width: 600px) {
+  .cal-day-label { display: none; }
+  .cal-day { min-height: 44px; }
+}
+
 footer {
   text-align: center;
   color: var(--muted);

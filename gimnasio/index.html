@@ -10,7 +10,7 @@
   <header>
     <a class="back-link" href="../index.html">← Inicio</a>
     <h1>🏋️ Gimnasio</h1>
-    <p>Rutina, registro diario y asistencia</p>
+    <p>Plan Futbolista · Mesociclo 1 (8 semanas) · Inicio: Lunes 22/06/2026</p>
   </header>
 
   <main>
@@ -21,54 +21,48 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="registro">Registro de hoy</button>
-      <button class="tab-btn" data-tab="rutina">Rutina</button>
-      <button class="tab-btn" data-tab="historial">Historial / Asistencia</button>
+      <button class="tab-btn active" data-tab="hoy">Hoy</button>
+      <button class="tab-btn" data-tab="calendario">Calendario</button>
+      <button class="tab-btn" data-tab="rutina">Rutina completa</button>
+      <button class="tab-btn" data-tab="historial">Historial</button>
     </div>
 
-    <!-- TAB: REGISTRO -->
-    <div class="tab-content active" id="tab-registro">
-      <div class="card">
-        <div class="row">
-          <label>Fecha: <input type="date" id="reg-fecha" /></label>
-          <label>Día de rutina:
-            <select id="reg-dia"></select>
-          </label>
-        </div>
-        <div class="row">
-          <label><input type="checkbox" id="reg-asistio" checked /> Fui al gimnasio</label>
-        </div>
-        <div id="reg-ejercicios"></div>
-        <button onclick="guardarRegistro()">Guardar registro</button>
-        <span id="reg-msg" style="margin-left:8px;color:var(--green)"></span>
-      </div>
+    <!-- TAB: HOY -->
+    <div class="tab-content active" id="tab-hoy">
+      <div id="hoy-card" class="card"></div>
+      <div id="dia-detalle" style="margin-top:16px"></div>
+    </div>
+
+    <!-- TAB: CALENDARIO -->
+    <div class="tab-content" id="tab-calendario">
+      <div id="calendario"></div>
     </div>
 
     <!-- TAB: RUTINA -->
     <div class="tab-content" id="tab-rutina">
-      <div class="card">
-        <h3>Días de rutina</h3>
-        <div class="row">
-          <input type="text" id="nuevo-dia" placeholder="Nombre del día (ej: Día A - Pecho/Tríceps)" />
-          <button onclick="agregarDia()">Agregar día</button>
-        </div>
-        <div id="lista-dias"></div>
-      </div>
+      <div id="rutina-completa"></div>
     </div>
 
     <!-- TAB: HISTORIAL -->
     <div class="tab-content" id="tab-historial">
       <div class="card">
-        <h3>Asistencia por semana</h3>
+        <h3>Asistencia por semana del programa</h3>
         <table id="tabla-asistencia">
-          <thead><tr><th>Semana</th><th>Días asistidos</th></tr></thead>
+          <thead><tr><th>Semana</th><th>Sesiones realizadas</th><th>Foco</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
       <div class="card" style="margin-top:16px">
-        <h3>Historial de registros</h3>
+        <h3>Progresión de pesos por ejercicio (último registro)</h3>
+        <table id="tabla-progresion">
+          <thead><tr><th>Ejercicio</th><th>Último peso registrado</th><th>Fecha</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Historial de sesiones</h3>
         <table id="tabla-historial">
-          <thead><tr><th>Fecha</th><th>Día</th><th>Asistió</th><th>Detalle</th><th></th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Día</th><th>Asistió</th><th></th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -76,6 +70,7 @@
   </main>
 
   <script src="../js/common.js"></script>
+  <script src="programa.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
