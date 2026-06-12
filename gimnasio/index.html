@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gimnasio - Mi App Personal</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <a class="back-link" href="../index.html">← Inicio</a>
+    <h1>🏋️ Gimnasio</h1>
+    <p>Rutina, registro diario y asistencia</p>
+  </header>
+
+  <main>
+    <div class="row">
+      <button class="secondary" onclick="exportAllData()">⬇️ Exportar backup</button>
+      <button class="secondary" onclick="document.getElementById('importFile').click()">⬆️ Importar backup</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none" />
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="registro">Registro de hoy</button>
+      <button class="tab-btn" data-tab="rutina">Rutina</button>
+      <button class="tab-btn" data-tab="historial">Historial / Asistencia</button>
+    </div>
+
+    <!-- TAB: REGISTRO -->
+    <div class="tab-content active" id="tab-registro">
+      <div class="card">
+        <div class="row">
+          <label>Fecha: <input type="date" id="reg-fecha" /></label>
+          <label>Día de rutina:
+            <select id="reg-dia"></select>
+          </label>
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="reg-asistio" checked /> Fui al gimnasio</label>
+        </div>
+        <div id="reg-ejercicios"></div>
+        <button onclick="guardarRegistro()">Guardar registro</button>
+        <span id="reg-msg" style="margin-left:8px;color:var(--green)"></span>
+      </div>
+    </div>
+
+    <!-- TAB: RUTINA -->
+    <div class="tab-content" id="tab-rutina">
+      <div class="card">
+        <h3>Días de rutina</h3>
+        <div class="row">
+          <input type="text" id="nuevo-dia" placeholder="Nombre del día (ej: Día A - Pecho/Tríceps)" />
+          <button onclick="agregarDia()">Agregar día</button>
+        </div>
+        <div id="lista-dias"></div>
+      </div>
+    </div>
+
+    <!-- TAB: HISTORIAL -->
+    <div class="tab-content" id="tab-historial">
+      <div class="card">
+        <h3>Asistencia por semana</h3>
+        <table id="tabla-asistencia">
+          <thead><tr><th>Semana</th><th>Días asistidos</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Historial de registros</h3>
+        <table id="tabla-historial">
+          <thead><tr><th>Fecha</th><th>Día</th><th>Asistió</th><th>Detalle</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
